@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+
+    <remote name="bansubaddie"
+            fetch="https://github.com/bansubaddie/" />
+
+    <!-- Device Tree -->
+    <project path="device/oneplus/benz"
+             name="android_device_oneplus_benz"
+             remote="bansubaddie"
+             revision="derp-17" />
+
+    <!-- Replace DerpFest vendor with our fork -->
+    <remove-project name="android_vendor_derpfest" />
+
+    <project path="vendor/lineage"
+             name="android_vendor_derpfest"
+             remote="bansubaddie"
+             revision="17" />
+    <!-- Pixelworks Interfaces -->
+    <project path="hardware/pixelworks/interfaces"
+             name="LineageOS/android_hardware_pixelworks_interfaces"
+             remote="github"
+             revision="lineage-24.0" />
+
+    <!-- Vendor Blobs -->
+    <project path="vendor/oneplus/benz"
+             name="TheMuppets/proprietary_vendor_oneplus_benz"
+             remote="github"
+             revision="lineage-24.0" />
+
+      <!-- Kernel Source -->
+    <project path="kernel/oneplus/sm8550"
+             name="android_kernel_oneplus_sm8550"
+             remote="bansubaddie"
+             revision="17.0"
+             clone-depth="1" />
+
+      <!-- Kernel Modules -->
+    <project path="kernel/oneplus/sm8550-modules"
+             name="android_kernel_oneplus_sm8550-modules"
+             remote="bansubaddie"
+             revision="17.0"
+             clone-depth="1" />
+
+      <!-- Kernel Device Trees -->
+    <project path="kernel/oneplus/sm8550-devicetrees"
+             name="android_kernel_oneplus_sm8550-devicetrees"
+             remote="bansubaddie"
+             revision="17.0"
+             clone-depth="1" />
+
+      <!-- OPlus Hardware -->
+    <project path="hardware/oplus"
+             name="android_hardware_oplus"
+             remote="bansubaddie"
+             revision="17.0"
+             clone-depth="1" />
+
+      <!-- Lunaris Dolby Atmos -->
+    <project path="packages/apps/LunarisDolby"
+             name="crdroidandroid/android_packages_apps_LunarisDolby"
+             remote="github"
+             revision="17.0"
+             clone-depth="1" />
+
+      <!-- Dolby Vendor Blobs -->
+    <project path="vendor/oneplus/dolby"
+             name="crdroidandroid/proprietary_vendor_oneplus_dolby"
+             remote="gitlab"
+             revision="17.0"
+             clone-depth="1" />
+
+      <!-- OnePlus IR Blaster -->
+    <project path="vendor/oneplus/ir"
+             name="crdroidandroid/proprietary_vendor_oneplus_ir"
+             remote="gitlab"
+             revision="17.0"
+             clone-depth="1" />
+</manifest>
