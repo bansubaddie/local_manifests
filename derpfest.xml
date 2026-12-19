@@ -10,13 +10,6 @@
              remote="bansubaddie"
              revision="derp-17" />
 
-    <!-- Replace DerpFest vendor with our fork -->
-    <remove-project name="android_vendor_derpfest" />
-
-    <project path="vendor/lineage"
-             name="android_vendor_derpfest"
-             remote="bansubaddie"
-             revision="17" />
     <!-- Pixelworks Interfaces -->
     <project path="hardware/pixelworks/interfaces"
              name="LineageOS/android_hardware_pixelworks_interfaces"
