@@ -71,9 +71,9 @@
              revision="17.0"
              clone-depth="1" />
 
-        <!-- OPlus Camera by Inferno -->
+         <!-- OPlus Camera by Himanshu -->
     <project path="vendor/oplus/camera"
-             name="playground0230/proprietary_vendor_oplus_camera"
+             name="hs0166032/proprietary_vendor_oplus_camera"
              remote="gitlab"
              revision="seventeen"
              clone-depth="1" />
