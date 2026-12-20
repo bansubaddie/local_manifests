@@ -77,12 +77,12 @@
              remote="gitlab"
              revision="seventeen"
              clone-depth="1" />
-    
-      <!-- OplusParts - Bypass Charging -->
+
+        <!-- OplusParts - Bypass Charging Only -->
     <project path="packages/apps/OplusParts"
-             name="himanshusaini010/android_packages_apps_OplusParts"
+             name="bansubaddie/android_packages_apps_OplusParts"
              remote="github"
-             revision="seventeen"
+             revision="main"
              clone-depth="1" />
 
     <!-- Dolby Resources -->
