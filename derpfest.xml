@@ -77,4 +77,18 @@
              remote="gitlab"
              revision="seventeen"
              clone-depth="1" />
+    
+      <!-- OplusParts - Bypass Charging -->
+    <project path="packages/apps/OplusParts"
+             name="himanshusaini010/android_packages_apps_OplusParts"
+             remote="github"
+             revision="seventeen"
+             clone-depth="1" />
+
+    <!-- Dolby Resources -->
+    <project path="packages/resources/apps"
+             name="crdroidandroid/android_packages_resources_apps"
+             remote="github"
+             revision="17.0"
+             clone-depth="1" />           
 </manifest>
