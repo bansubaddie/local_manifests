@@ -71,17 +71,33 @@
              revision="17.0"
              clone-depth="1" />
 
-         <!-- OPlus Camera by Himanshu -->
-    <project path="vendor/oplus/camera"
-             name="hs0166032/proprietary_vendor_oplus_camera"
-             remote="gitlab"
-             revision="seventeen"
-             clone-depth="1" />
-
          <!-- Dolby Resources -->
     <project path="packages/resources/apps"
              name="crdroidandroid/android_packages_resources_apps"
              remote="github"
              revision="17.0"
-             clone-depth="1" />           
+             clone-depth="1" />  
+        <!-- Custom DerpFest Vendor -->
+    <extend-project name="android_vendor_derpfest"
+                    path="vendor/lineage"
+                    remote="bansubaddie"
+                    revision="17" />
+
+    <!-- Experimental DerpLauncher -->
+    <extend-project name="android_packages_apps_DerpLauncher"
+                    path="packages/apps/Launcher3"
+                    remote="bansubaddie"
+                    revision="17-experimental" />
+
+    <!-- Experimental SystemUI -->
+    <extend-project name="android_frameworks_base"
+                    path="frameworks/base"
+                    remote="bansubaddie"
+                    revision="17-experimental" />
+
+    <!-- Experimental Wi-Fi -->
+    <extend-project name="android_packages_modules_Wifi"
+                    path="packages/modules/Wifi"
+                    remote="bansubaddie"
+                    revision="17-experimental" />
 </manifest>
