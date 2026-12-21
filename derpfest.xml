@@ -22,63 +22,63 @@
              remote="github"
              revision="lineage-24.0" />
 
-      <!-- Kernel Source -->
+    <!-- Kernel Source -->
     <project path="kernel/oneplus/sm8550"
              name="android_kernel_oneplus_sm8550"
              remote="bansubaddie"
              revision="17.0"
              clone-depth="1" />
 
-      <!-- Kernel Modules -->
+    <!-- Kernel Modules -->
     <project path="kernel/oneplus/sm8550-modules"
              name="android_kernel_oneplus_sm8550-modules"
              remote="bansubaddie"
              revision="17.0"
              clone-depth="1" />
 
-      <!-- Kernel Device Trees -->
+    <!-- Kernel Device Trees -->
     <project path="kernel/oneplus/sm8550-devicetrees"
              name="android_kernel_oneplus_sm8550-devicetrees"
              remote="bansubaddie"
              revision="17.0"
              clone-depth="1" />
 
-      <!-- OPlus Hardware -->
+    <!-- OPlus Hardware -->
     <project path="hardware/oplus"
              name="android_hardware_oplus"
              remote="bansubaddie"
              revision="17.0"
              clone-depth="1" />
 
-      <!-- Lunaris Dolby Atmos -->
+    <!-- Lunaris Dolby Atmos -->
     <project path="packages/apps/LunarisDolby"
              name="crdroidandroid/android_packages_apps_LunarisDolby"
              remote="github"
              revision="17.0"
              clone-depth="1" />
 
-      <!-- Dolby Vendor Blobs -->
+    <!-- Dolby Vendor Blobs -->
     <project path="vendor/oneplus/dolby"
              name="crdroidandroid/proprietary_vendor_oneplus_dolby"
              remote="gitlab"
              revision="17.0"
              clone-depth="1" />
 
-      <!-- OnePlus IR Blaster -->
+    <!-- OnePlus IR Blaster -->
     <project path="vendor/oneplus/ir"
              name="crdroidandroid/proprietary_vendor_oneplus_ir"
              remote="gitlab"
              revision="17.0"
              clone-depth="1" />
 
-         <!-- OPlus Camera by Himanshu -->
+    <!-- OPlus Camera by Himanshu -->
     <project path="vendor/oplus/camera"
              name="hs0166032/proprietary_vendor_oplus_camera"
              remote="gitlab"
              revision="seventeen"
              clone-depth="1" />
 
-         <!-- Dolby Resources -->
+     <!-- Dolby Resources -->
     <project path="packages/resources/apps"
              name="crdroidandroid/android_packages_resources_apps"
              remote="github"
