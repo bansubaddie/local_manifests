@@ -76,7 +76,8 @@
              name="crdroidandroid/android_packages_resources_apps"
              remote="github"
              revision="17.0"
-             clone-depth="1" />  
+             clone-depth="1" /> 
+    
         <!-- Custom DerpFest Vendor -->
     <extend-project name="android_vendor_derpfest"
                     path="vendor/lineage"
