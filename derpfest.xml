@@ -97,10 +97,4 @@
              remote="bansubaddie"
              revision="17-experimental" />
 
-    <remove-project name="android_packages_modules_Wifi" />
-    <project path="packages/modules/Wifi"
-             name="android_packages_modules_Wifi"
-             remote="bansubaddie"
-             revision="17-experimental" />
-
 </manifest>
