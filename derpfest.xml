@@ -23,8 +23,8 @@
 
     <!-- Vendor Blobs -->
     <project path="vendor/oneplus/benz"
-             name="TheMuppets/proprietary_vendor_oneplus_benz"
-             remote="github-ext"
+             name="proprietary_vendor_oneplus_benz"
+             remote="bansubaddie"
              revision="lineage-24.0" />
 
     <!-- Kernel Source, Modules & Device Trees -->
