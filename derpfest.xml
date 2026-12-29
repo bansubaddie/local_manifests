@@ -96,7 +96,7 @@
     <project path="frameworks/base"
              name="android_frameworks_base"
              remote="bansubaddie"
-             revision="e27c53a73acd0d459e332a4ca9cdbc92727a2232"
+             revision="4aa3ff62ef674e04beb1def0fa072bba5ede0f60"
              upstream="refs/heads/17-experimental" />
     
     <remove-project name="android_packages_modules_Wifi" />
