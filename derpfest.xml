@@ -25,7 +25,8 @@
     <project path="vendor/oneplus/benz"
              name="proprietary_vendor_oneplus_benz"
              remote="bansubaddie"
-             revision="lineage-24.0" />
+             revision="c685d746884fa2531a52bc8d4eed2da8a3d5ecdf"
+             upstream="refs/heads/lineage-24.0" />
 
     <!-- Kernel Source, Modules & Device Trees -->
     <project path="kernel/oneplus/sm8550"
@@ -95,11 +96,13 @@
     <project path="frameworks/base"
              name="android_frameworks_base"
              remote="bansubaddie"
-             revision="17-experimental" />
+             revision="e27c53a73acd0d459e332a4ca9cdbc92727a2232"
+             upstream="refs/heads/17-experimental" />
     
     <remove-project name="android_packages_modules_Wifi" />
     <project path="packages/modules/Wifi"
              name="android_packages_modules_Wifi"
              remote="bansubaddie"
-             revision="17-experimental" />
+             revision="d0c6c7efe44c872ae453022415dd452ff3523296"
+             upstream="refs/heads/17-experimental" />
 </manifest>
