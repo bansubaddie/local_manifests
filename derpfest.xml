@@ -104,5 +104,5 @@
              name="android_packages_modules_Wifi"
              remote="bansubaddie"
              revision="d0c6c7efe44c872ae453022415dd452ff3523296"
-             upstream="refs/heads/17-experimental" />
+             upstream="refs/heads/17" />
 </manifest>
