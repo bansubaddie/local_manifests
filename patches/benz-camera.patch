@@ -1,0 +1,168 @@
+Benz OPlus Camera for DerpFest 17
+
+Reference diff for apply-benz-camera.sh. Use the script to retain authorship.
+Original commits from https://github.com/PixelOS-AOSP/android_frameworks_native
+6340cab07107715f694e59d20702d6bfd023542b  @inferno0230  Legacy GraphicBuffer for vendor
+8a26ad8ed3a66a6bdb0bf2bfd8405353f081766d  @inferno0230  Treat QCOM P010 Venus as YUV
+f4c4257d141e544db6975ae677bfe87bed4ba361  @bheatleyyy  Reject incomplete P010 layouts
+
+diff --git a/libs/nativewindow/AHardwareBuffer.cpp b/libs/nativewindow/AHardwareBuffer.cpp
+index fa71a787cdd1a6e61c4a5bc6844bb589d3f36b2e..bf14d7b442b5ff1ce0c87b6cf9196fddc30f444f 100644
+--- a/libs/nativewindow/AHardwareBuffer.cpp
++++ b/libs/nativewindow/AHardwareBuffer.cpp
+@@ -36,6 +36,7 @@
+ #include <aidl/android/hardware/graphics/common/PixelFormat.h>
+ 
+ static constexpr int kFdBufferSize = 128 * sizeof(int);  // 128 ints
++static constexpr int kP010Venus = 0x7FA30C0A; // HAL_PIXEL_FORMAT_YCbCr_420_P010_VENUS
+ 
+ using namespace android;
+ 
+@@ -335,11 +336,19 @@ int AHardwareBuffer_lockPlanes(AHardwareBuffer* buffer, uint64_t usage,
+       android_ycbcr yuvData;
+       int result = gBuffer->lockAsyncYCbCr(usage, bounds, &yuvData, fence);
+       if (result == 0) {
++        // Only the mapper knows the chroma offset when the allocation has padded rows.
++        if ((format == AHARDWAREBUFFER_FORMAT_YCbCr_P010 || format == kP010Venus) &&
++            (!yuvData.y || !yuvData.cb || !yuvData.cr || !yuvData.ystride ||
++             !yuvData.cstride || yuvData.chroma_step != 4)) {
++            outPlanes->planeCount = 0;
++            gBuffer->unlock();
++            return BAD_VALUE;
++        }
+         outPlanes->planeCount = 3;
+         outPlanes->planes[0].data = yuvData.y;
+         // P010 & P210 are word-aligned 10-bit semiplaner, and YCbCr_422_I is a single interleaved
+         // plane
+-        if (format == AHARDWAREBUFFER_FORMAT_YCbCr_P010 ||
++        if (format == AHARDWAREBUFFER_FORMAT_YCbCr_P010 || format == kP010Venus ||
+             format == AHARDWAREBUFFER_FORMAT_YCbCr_P210 ||
+             format == AHARDWAREBUFFER_FORMAT_YCbCr_422_I) {
+             outPlanes->planes[0].pixelStride = 2;
+@@ -764,6 +773,7 @@ bool AHardwareBuffer_formatIsYuv(uint32_t format) {
+         case AHARDWAREBUFFER_FORMAT_YCbCr_422_I:
+         case AHARDWAREBUFFER_FORMAT_YCbCr_P010:
+         case AHARDWAREBUFFER_FORMAT_YCbCr_P210:
++        case kP010Venus:
+             return true;
+         default:
+             return false;
+diff --git a/libs/ui/Android.bp b/libs/ui/Android.bp
+index b2ba9ae5cdc2a550c83baf8752f28efa8e066508..3867478beafcb4995ac8579cba92d1e6a32ffc28 100644
+--- a/libs/ui/Android.bp
++++ b/libs/ui/Android.bp
+@@ -168,6 +168,10 @@ cc_library_shared {
+         "StaticAsserts.cpp",
+     ],
+ 
++    export_cflags: select(soong_config_variable("libui", "vendor_legacy_graphic_buffer_layout"), {
++        true: ["-DLIBUI_VENDOR_LEGACY_GRAPHIC_BUFFER_LAYOUT"],
++        default: [],
++    }),
+     include_dirs: [
+         "frameworks/native/include",
+     ],
+@@ -272,6 +276,10 @@ cc_library_shared {
+ cc_library_headers {
+     name: "libui_headers",
+     export_include_dirs: ["include"],
++    export_cflags: select(soong_config_variable("libui", "vendor_legacy_graphic_buffer_layout"), {
++        true: ["-DLIBUI_VENDOR_LEGACY_GRAPHIC_BUFFER_LAYOUT"],
++        default: [],
++    }),
+     vendor_available: true,
+     target: {
+         vendor: {
+diff --git a/libs/ui/GraphicBuffer.cpp b/libs/ui/GraphicBuffer.cpp
+index 873b039703d9d1badd7ccb9d9979c236e43ed3ff..3e6305a9117ea458dcb314b89599b9f3ae35ae78 100644
+--- a/libs/ui/GraphicBuffer.cpp
++++ b/libs/ui/GraphicBuffer.cpp
+@@ -31,6 +31,10 @@
+ 
+ namespace android {
+ 
++#ifdef LIBUI_OMIT_DEPENDENCY_MONITOR
++static_assert(sizeof(GraphicBuffer) <= 0x100, "GraphicBuffer no longer fits prebuilt vendor blobs");
++#endif
++
+ // ===========================================================================
+ // Buffer and implementation of ANativeWindowBuffer
+ // ===========================================================================
+@@ -106,7 +110,9 @@ GraphicBuffer::GraphicBuffer()
+     usage  = 0;
+     layerCount = 0;
+     handle = nullptr;
++#ifndef LIBUI_OMIT_DEPENDENCY_MONITOR
+     mDependencyMonitor.setToken(std::to_string(mId));
++#endif
+ }
+ 
+ // deprecated
+@@ -159,7 +165,9 @@ GraphicBuffer::GraphicBuffer(const GraphicBufferAllocator::AllocationRequest& re
+         usage = request.usage;
+         usage_deprecated = int(usage);
+         std::string name = request.requestorName;
++#ifndef LIBUI_OMIT_DEPENDENCY_MONITOR
+         mDependencyMonitor.setToken(name.append(":").append(std::to_string(mId)));
++#endif
+     }
+ }
+ 
+@@ -262,7 +270,9 @@ status_t GraphicBuffer::initWithSize(uint32_t inWidth, uint32_t inHeight,
+         usage = inUsage;
+         usage_deprecated = int(usage);
+         stride = static_cast<int>(outStride);
++#ifndef LIBUI_OMIT_DEPENDENCY_MONITOR
+         mDependencyMonitor.setToken(requestorName.append(":").append(std::to_string(mId)));
++#endif
+     }
+     return err;
+ }
+@@ -626,7 +636,9 @@ status_t GraphicBuffer::unflatten(void const*& buffer, size_t& size, int const*&
+         name = "<Unknown>";
+     }
+ 
++#ifndef LIBUI_OMIT_DEPENDENCY_MONITOR
+     mDependencyMonitor.setToken(name.append(":").append(std::to_string(mId)));
++#endif
+ 
+     buffer = static_cast<void const*>(static_cast<uint8_t const*>(buffer) + sizeNeeded);
+     size -= sizeNeeded;
+diff --git a/libs/ui/include/ui/GraphicBuffer.h b/libs/ui/include/ui/GraphicBuffer.h
+index 99eb43944ec412a7e79fcccec3aa99a655bebc86..fe94f8b9a8ac763575ffcb8b80ac59095425abf6 100644
+--- a/libs/ui/include/ui/GraphicBuffer.h
++++ b/libs/ui/include/ui/GraphicBuffer.h
+@@ -17,6 +17,13 @@
+ #ifndef ANDROID_GRAPHIC_BUFFER_H
+ #define ANDROID_GRAPHIC_BUFFER_H
+ 
++// Prebuilt vendor blobs allocate GraphicBuffer with the size they were built against. The
++// DependencyMonitor is debug logging that only system components use, so vendor builds may drop
++// it to keep that layout.
++#if defined(LIBUI_VENDOR_LEGACY_GRAPHIC_BUFFER_LAYOUT) && defined(__ANDROID_VENDOR__)
++#define LIBUI_OMIT_DEPENDENCY_MONITOR
++#endif
++
+ #include <stdint.h>
+ #include <sys/types.h>
+ 
+@@ -231,7 +238,9 @@ public:
+ 
+     void addDeathCallback(GraphicBufferDeathCallback deathCallback, void* context);
+ 
++#ifndef LIBUI_OMIT_DEPENDENCY_MONITOR
+     DependencyMonitor& getDependencyMonitor() { return mDependencyMonitor; }
++#endif
+ 
+ private:
+     ~GraphicBuffer();
+@@ -300,7 +309,9 @@ private:
+     std::vector<std::pair<GraphicBufferDeathCallback, void* /*mDeathCallbackContext*/>>
+             mDeathCallbacks;
+ 
++#ifndef LIBUI_OMIT_DEPENDENCY_MONITOR
+     DependencyMonitor mDependencyMonitor;
++#endif
+ };
+ 
+ } // namespace android
