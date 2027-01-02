@@ -8,7 +8,7 @@
     <project path="device/oneplus/benz"
              name="android_device_oneplus_benz"
              remote="bansubaddie"
-             revision="5fcf16911829b051f994ec9b4e27b3aa9932eb77"
+             revision="4ed0cbfec18bf6f2dc4b911b9b6079326dd7f02e"
              upstream="refs/heads/17-benz-test" />
 
     <!-- Pixelworks Interfaces -->
