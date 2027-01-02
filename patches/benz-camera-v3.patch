@@ -1,9 +1,10 @@
 Benz OPlus Camera for DerpFest 17
 
-Adapted from PixelOS-AOSP/android_frameworks_native
-6340cab07107715f694e59d20702d6bfd023542b  Legacy GraphicBuffer for vendor
-8a26ad8ed3a66a6bdb0bf2bfd8405353f081766d  Treat QCOM P010 Venus as YUV
-f4c4257d141e544db6975ae677bfe87bed4ba361  Reject incomplete P010 layouts
+Reference diff for apply-benz-camera.sh. Use the script to retain authorship.
+Original commits from https://github.com/PixelOS-AOSP/android_frameworks_native
+6340cab07107715f694e59d20702d6bfd023542b  @inferno0230  Legacy GraphicBuffer for vendor
+8a26ad8ed3a66a6bdb0bf2bfd8405353f081766d  @inferno0230  Treat QCOM P010 Venus as YUV
+f4c4257d141e544db6975ae677bfe87bed4ba361  @bheatleyyy  Reject incomplete P010 layouts
 
 diff --git a/libs/nativewindow/AHardwareBuffer.cpp b/libs/nativewindow/AHardwareBuffer.cpp
 index fa71a787cdd1a6e61c4a5bc6844bb589d3f36b2e..bf14d7b442b5ff1ce0c87b6cf9196fddc30f444f 100644
