@@ -47,8 +47,8 @@
 
     <!-- OPlus Hardware -->
     <project path="hardware/oplus"
-             name="android_hardware_oplus"
-             remote="bansubaddie"
+             name="himanshusaini010/android_hardware_oplus"
+             remote="github"
              revision="17.0"
              clone-depth="1" />
 
