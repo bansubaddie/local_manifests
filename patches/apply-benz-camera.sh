@@ -4,7 +4,7 @@
 # @inferno0230: legacy GraphicBuffer layout and QCOM P010 Venus
 # @bheatleyyy: reject incomplete P010 plane layouts
 set -eu
-patch="$(dirname "$(realpath "$0")")/benz-camera-v3.patch"
+patch="$(dirname "$(realpath "$0")")/benz-camera.patch"
 cd frameworks/native
 test "$(git rev-parse --show-toplevel)" = "$(pwd -P)"
 remote=https://github.com/PixelOS-AOSP/android_frameworks_native.git
@@ -14,7 +14,7 @@ validation=f4c4257d141e544db6975ae677bfe87bed4ba361
 base=$(git rev-parse HEAD)
 if git log -3 --format=%B | grep -Fq "(cherry picked from commit $validation)" &&
    git apply --reverse --check "$patch" 2>/dev/null; then
-    echo "Benz camera V3 already cherry-picked"
+    echo "Benz camera already cherry-picked"
     exit 0
 fi
 git diff --cached --quiet || { echo "Stop: staged changes in frameworks/native"; exit 1; }
@@ -22,11 +22,11 @@ git apply --cached --check "$patch" || { echo "Check the native base before pick
 dirty=false
 if ! git diff --quiet; then
     git apply --reverse --check "$patch" || { echo "Stop: local changes"; exit 1; }
-    if git show-ref --verify --quiet refs/heads/benz-camera-v3; then
-        test "$(git rev-parse refs/heads/benz-camera-v3~3)" = "$base"
-        git log -3 --format=%B refs/heads/benz-camera-v3 | grep -Fq "(cherry picked from commit $validation)"
-        git log -3 --format='%h %an %s' refs/heads/benz-camera-v3
-        echo "Existing benz-camera-v3 branch preserved."
+    if git show-ref --verify --quiet refs/heads/benz-camera; then
+        test "$(git rev-parse refs/heads/benz-camera~3)" = "$base"
+        git log -3 --format=%B refs/heads/benz-camera | grep -Fq "(cherry picked from commit $validation)"
+        git log -3 --format='%h %an %s' refs/heads/benz-camera
+        echo "Existing benz-camera branch preserved."
         exit 0
     fi
     dirty=true
@@ -57,8 +57,8 @@ git worktree add --detach "$tmp/native" "$base"
 tip=$(git -C "$tmp/native" rev-parse HEAD)
 git log -3 --format='%h %an %s' "$tip"
 if [ "$dirty" = true ]; then
-    git branch benz-camera-v3 "$tip"
-    echo "Created benz-camera-v3. Existing worktree changes preserved."
+    git branch benz-camera "$tip"
+    echo "Created benz-camera. Existing worktree changes preserved."
 else
     test "$(git rev-parse HEAD)" = "$base"
     git merge --ff-only "$tip"
