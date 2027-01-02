@@ -8,7 +8,7 @@
     <project path="device/oneplus/benz"
              name="android_device_oneplus_benz"
              remote="bansubaddie"
-             revision="56a9d83157e91fc793e38dbffb57b01cf7091859"
+             revision="5fcf16911829b051f994ec9b4e27b3aa9932eb77"
              upstream="refs/heads/17-benz-test" />
 
     <!-- Pixelworks Interfaces -->
@@ -86,12 +86,4 @@
              remote="github"
              revision="17.0"
              clone-depth="1" />
-
-    <!-- SystemUI Wi-Fi and hotspot tile feedback -->
-    <remove-project name="android_frameworks_base" />
-    <project path="frameworks/base"
-             name="android_frameworks_base"
-             remote="bansubaddie"
-             revision="b16910dfe74fa48aac528d817b963029f00d9dc9"
-             upstream="refs/heads/17-qs-tiles-clean" />
 </manifest>
