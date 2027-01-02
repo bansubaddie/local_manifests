@@ -5,6 +5,7 @@
 # @bheatleyyy: reject incomplete P010 plane layouts
 set -eu
 patch="$(dirname "$(realpath "$0")")/benz-camera.patch"
+sh "$(dirname "$patch")/apply-benz-timestamps.sh"
 cd frameworks/native
 test "$(git rev-parse --show-toplevel)" = "$(pwd -P)"
 remote=https://github.com/PixelOS-AOSP/android_frameworks_native.git
